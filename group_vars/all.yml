@@ -1,0 +1,57 @@
+# ---- Harbor core settings ----
+harbor_version: "2.14.1"
+harbor_installer_type: "offline" # offline or online
+harbor_cfg_version: "2.14.0"
+harbor_download_dir: "/opt/harbor"
+harbor_install_dir: "/opt/harbor/harbor"
+
+harbor_hostname: "harbor.example.com"
+# Optional. If set, must include scheme (https://harbor.example.com)
+harbor_external_url: ""
+
+harbor_admin_password: "ChangeMe12345"
+
+harbor_http_port: 80
+harbor_https_port: 443
+harbor_enable_https: true
+harbor_tls_cert: "/etc/ssl/certs/harbor.crt"
+harbor_tls_key: "/etc/ssl/private/harbor.key"
+
+harbor_data_volume: "/data"
+
+harbor_enable_trivy: true
+harbor_enable_notary: false
+harbor_enable_chartmuseum: false
+harbor_force_install: false
+
+# ---- External database (PostgreSQL) ----
+harbor_use_external_db: true
+harbor_db_host: "db.example.com"
+harbor_db_port: 5432
+harbor_db_name: "harbor"
+harbor_db_user: "harbor"
+harbor_db_password: "ChangeMeDB"
+harbor_db_ssl_mode: "disable"
+harbor_db_max_idle_conns: 100
+harbor_db_max_open_conns: 900
+# Optional tuning (0 means no limit)
+# harbor_db_conn_max_lifetime: 0
+# harbor_db_conn_max_idle_time: 0
+
+# ---- External storage (MinIO / S3) ----
+harbor_use_external_storage: true
+harbor_s3_access_key: "CHANGE_ME"
+harbor_s3_secret_key: "CHANGE_ME"
+harbor_s3_region: "us-east-1"
+# Use http:// for insecure MinIO, https:// for TLS
+harbor_s3_region_endpoint: "https://s3.example.com"
+harbor_s3_force_path_style: true
+harbor_s3_bucket: "harbor"
+harbor_s3_secure: true
+harbor_s3_v4auth: true
+harbor_s3_encrypt: false
+harbor_storage_redirect_disable: true
+# harbor_storage_ca_bundle: "/path/to/ca-bundle.crt"
+
+# ---- Docker install ----
+docker_install: true

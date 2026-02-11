@@ -1,0 +1,72 @@
+# Configuration file of Harbor (managed by Ansible)
+
+hostname: {{ harbor_hostname }}
+
+http:
+  port: {{ harbor_http_port }}
+
+{% if harbor_enable_https %}
+https:
+  port: {{ harbor_https_port }}
+  certificate: {{ harbor_tls_cert }}
+  private_key: {{ harbor_tls_key }}
+{% endif %}
+
+{% if harbor_external_url | length > 0 %}
+external_url: {{ harbor_external_url }}
+{% endif %}
+
+harbor_admin_password: {{ harbor_admin_password }}
+
+database:
+  password: {{ harbor_db_password }}
+  max_idle_conns: {{ harbor_db_max_idle_conns }}
+  max_open_conns: {{ harbor_db_max_open_conns }}
+{% if harbor_db_conn_max_lifetime is defined %}
+  conn_max_lifetime: {{ harbor_db_conn_max_lifetime }}
+{% endif %}
+{% if harbor_db_conn_max_idle_time is defined %}
+  conn_max_idle_time: {{ harbor_db_conn_max_idle_time }}
+{% endif %}
+
+data_volume: {{ harbor_data_volume }}
+
+{% if harbor_use_external_db %}
+external_database:
+  harbor:
+    host: {{ harbor_db_host }}
+    port: {{ harbor_db_port }}
+    db_name: {{ harbor_db_name }}
+    username: {{ harbor_db_user }}
+    password: {{ harbor_db_password }}
+    ssl_mode: {{ harbor_db_ssl_mode }}
+    max_idle_conns: {{ harbor_db_max_idle_conns }}
+    max_open_conns: {{ harbor_db_max_open_conns }}
+{% if harbor_db_conn_max_lifetime is defined %}
+    conn_max_lifetime: {{ harbor_db_conn_max_lifetime }}
+{% endif %}
+{% if harbor_db_conn_max_idle_time is defined %}
+    conn_max_idle_time: {{ harbor_db_conn_max_idle_time }}
+{% endif %}
+{% endif %}
+
+{% if harbor_use_external_storage %}
+storage_service:
+  {% if harbor_storage_ca_bundle is defined %}
+  ca_bundle: {{ harbor_storage_ca_bundle }}
+  {% endif %}
+  s3:
+    accesskey: {{ harbor_s3_access_key }}
+    secretkey: {{ harbor_s3_secret_key }}
+    region: {{ harbor_s3_region }}
+    regionendpoint: {{ harbor_s3_region_endpoint }}
+    forcepathstyle: {{ harbor_s3_force_path_style | bool | lower }}
+    bucket: {{ harbor_s3_bucket }}
+    secure: {{ harbor_s3_secure | bool | lower }}
+    v4auth: {{ harbor_s3_v4auth | bool | lower }}
+    encrypt: {{ harbor_s3_encrypt | bool | lower }}
+  redirect:
+    disable: {{ harbor_storage_redirect_disable | bool | lower }}
+{% endif %}
+
+_version: {{ harbor_cfg_version }}
